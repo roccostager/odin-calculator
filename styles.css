@@ -95,7 +95,6 @@ p {
     color: black;
     font-weight: bold;
 
-    -webkit-text-stroke: 1px #0e0e0e;
     filter: drop-shadow(0 0 1px rgb(0, 0, 0));
 }
 
@@ -104,6 +103,7 @@ p {
 }
 
 .display #entered-field {
+    -webkit-text-stroke: 0.5px #0e0e0e;
     font-size: 48px;
 }
 
