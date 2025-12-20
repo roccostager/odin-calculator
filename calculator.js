@@ -1,8 +1,29 @@
+// Referencing HTML elements
+const stored_field = document.getElementById('stored-field');
+const entered_field = document.getElementById('entered-field');
+
+// Button pressing behaviour
+const buttons_container = document.querySelector('.buttons-container');
+buttons_container.addEventListener('click', (e) => {
+    const func_to_call = {number}[e.target.name];
+    if (func_to_call) func_to_call(e.target.value);
+})
+
+// Functions for buttons
+const number = function(value) {
+    if (entered.length < MAX_LENGTH) {
+        entered += value;
+        entered_field.innerText = entered;
+    }
+}
 
 // Variables for values and operators
-let stored = null;
-let entered = null;
-let operation = null;
+let stored = '';
+let entered = '';
+let operation = '';
+
+// Constant
+const MAX_LENGTH = 10;
 
 // Operate function
 function operate() {
