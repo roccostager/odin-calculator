@@ -24,6 +24,8 @@ const controller = function(value) {
         entered = '';
         operation = '';
         memory = '';
+    } else if (value == 'del') {
+        entered = entered.slice(0, -1);
     }
     updateDisplay();
 }
