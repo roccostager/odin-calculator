@@ -51,7 +51,7 @@ const operator = function(value) {
             updateDisplay();
         } else {
             controller('ac');
-            updateDisplay(true);  // Display error message
+            updateDisplay('ERROR');  // Display error message
         }
     }
 }
@@ -69,11 +69,17 @@ const evaluate = function(remember) {
     
     memory = remember ? `${roundToDecimalPlaces(stored, ROUNDING_DECIMALS)}${operation_symbols[operation]}${roundToDecimalPlaces(entered_val, ROUNDING_DECIMALS)}=` : '';
 
-    stored = operate(stored, entered_val);
-    entered = '';
-    operation = '';
+    result = operate(stored, entered_val);
+    if (result >= 10 ** MAX_LENGTH) {
+        controller('ac');
+        updateDisplay('OVERFLOW');  // Display error message
+    } else {
+        stored = result;
+        entered = '';
+        operation = '';
 
-    updateDisplay();
+        updateDisplay();
+    }
 }
 
 // Variables for values and operators
@@ -102,7 +108,7 @@ function operate(num1, num2) {
 
 function updateDisplay(calc_error) {
     if (calc_error) {
-        entered_field.innerText = 'ERROR!';
+        entered_field.innerText = `${calc_error}!`;
         const sfx = new Audio('audio/fail.mp3');
         sfx.play();
         return;
