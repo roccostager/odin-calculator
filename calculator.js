@@ -57,11 +57,15 @@ const operator = function(value) {
 }
 
 const evaluate = function(remember) {
+    const entered_val = parseFloat(entered);
+    if (!(stored && (entered_val || entered_val === 0) && operation)) {
+        controller('ac');
+        updateDisplay(true);  // Display error message
+        return;
+    }
+
     const sfx = new Audio('audio/enter.mp3');
     sfx.play()
-
-    const entered_val = parseFloat(entered);
-    if (!(stored && (entered_val || entered_val === 0) && operation)) return;
     
     memory = remember ? `${roundToDecimalPlaces(stored, ROUNDING_DECIMALS)}${operation_symbols[operation]}${roundToDecimalPlaces(entered_val, ROUNDING_DECIMALS)}=` : '';
 
@@ -101,6 +105,7 @@ function updateDisplay(calc_error) {
         entered_field.innerText = 'ERROR!';
         const sfx = new Audio('audio/fail.mp3');
         sfx.play();
+        return;
     } else {
         entered_field.innerText = entered;
     }
