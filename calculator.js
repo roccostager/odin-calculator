@@ -35,9 +35,13 @@ const operator = function(value) {
         operation = value;
 
         const entered_val = parseFloat(entered);
+        console.log(entered_val);
         if (entered_val) {
             stored = entered_val;
             entered = '';
+            updateDisplay();
+        } else if (stored) {
+            memory = '';
             updateDisplay();
         } else {
             controller('ac');
