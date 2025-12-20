@@ -27,25 +27,28 @@ const controller = function(value) {
 }
 
 const operator = function(value) {
-    operation = value;
-
-    const entered_val = parseFloat(entered);
-    if (entered_val) {
-        stored = entered_val;
-        entered = '';
-        updateDisplay();
+    if (operation) {
+        evaluate();
+        operation = value;
     } else {
-        controller('ac');
-        updateDisplay(true);  // Display error message
+        operation = value;
+
+        const entered_val = parseFloat(entered);
+        if (entered_val) {
+            stored = entered_val;
+            entered = '';
+            updateDisplay();
+        } else {
+            controller('ac');
+            updateDisplay(true);  // Display error message
+        }
     }
 }
 
 const evaluate = function() {
     const entered_val = parseFloat(entered);
-    console.log('function called', stored, entered_val, operation);
     if (!(stored && entered_val && operation)) return;
     
-
     stored = operate(stored, entered_val);
     entered = '';
     operation = '';
@@ -74,11 +77,9 @@ function operate(num1, num2) {
 }
 
 function updateDisplay(calc_error) {
-    console.log(entered);
     entered_field.innerText = calc_error ? 'ERROR!' : entered;
     
     let display_string = stored ? `${stored}` : '';
-    console.log(operation);
     if (operation) display_string += operation_symbols[operation];
 
     entered_field.innerText = entered;
