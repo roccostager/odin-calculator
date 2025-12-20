@@ -11,15 +11,15 @@ buttons_container.addEventListener('click', (e) => {
 
 // Functions for buttons
 const number = function(value) {
-    if (entered.length < MAX_LENGTH) {
-        entered += value;
-        entered_field.innerText = entered;
+    if (entered.str.length < MAX_LENGTH) {
+        entered.str += value;
+        entered_field.innerText = entered.str;
     }
 }
 
 // Variables for values and operators
-let stored = '';
-let entered = '';
+let stored = { str: '', val: null };
+let entered = { str: '', val: null };
 let operation = '';
 
 // Constant
