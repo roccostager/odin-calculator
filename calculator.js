@@ -8,7 +8,7 @@ buttons_container.addEventListener('click', (e) => {
     const sfx = new Audio(`audio/clack${Math.floor(3 * Math.random())}.mp3`);
     sfx.play();
 
-    const func_to_call = {number, controller, operator, evaluate}[e.target.name];
+    const func_to_call = {number, decimal, controller, operator, evaluate}[e.target.name];
     if (func_to_call) func_to_call(e.target.value);
 })
 
@@ -18,6 +18,16 @@ const number = function(value) {
         if ((operation === '' && entered === '')) stored = null, memory = '';
         entered += value;
         updateDisplay();
+    }
+}
+
+const decimal = function(value) {
+    if (entered.length < MAX_LENGTH) {
+        if ((operation === '' && entered === '')) stored = null, memory = '';
+        if (!entered.includes('.')) {
+            entered += value;
+            updateDisplay();
+        }
     }
 }
 
@@ -60,7 +70,7 @@ const evaluate = function(remember) {
     const entered_val = parseFloat(entered);
     if (!(stored && (entered_val || entered_val === 0) && operation)) {
         controller('ac');
-        updateDisplay(true);  // Display error message
+        updateDisplay('ERROR');  // Display error message
         return;
     }
 
@@ -119,7 +129,7 @@ function updateDisplay(calc_error) {
     let display_string = stored ? `${roundToDecimalPlaces(stored, ROUNDING_DECIMALS)}` : '';
     if (operation) display_string += operation_symbols[operation];
 
-    entered_field.innerText = roundToDecimalPlaces(memory ? stored : entered, ROUNDING_DECIMALS);
+    entered_field.innerText = memory ? roundToDecimalPlaces(stored, ROUNDING_DECIMALS) : entered;
     stored_field.innerText = memory ? memory : display_string;
 }
 
