@@ -56,7 +56,8 @@ const operator = function(value) {
 
 const evaluate = function(remember) {
     const entered_val = parseFloat(entered);
-    if (!(stored && entered_val && operation)) return;
+    console.log(entered_val);
+    if (!(stored && (entered_val || entered_val === 0) && operation)) return;
     
     memory = remember ? `${stored}${operation_symbols[operation]}${entered_val}=` : '';
 
