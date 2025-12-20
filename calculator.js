@@ -22,6 +22,7 @@ const controller = function(value) {
         stored = null;
         entered = '';
         operation = '';
+        memory = '';
     }
     updateDisplay();
 }
@@ -49,9 +50,13 @@ const evaluate = function() {
     const entered_val = parseFloat(entered);
     if (!(stored && entered_val && operation)) return;
     
+    memory = `${stored}${operation_symbols[operation]}${entered_val}=`;
+
     stored = operate(stored, entered_val);
     entered = '';
     operation = '';
+
+    memory += stored;
 
     updateDisplay();
 }
@@ -60,6 +65,8 @@ const evaluate = function() {
 let stored = null;
 let entered = '';
 let operation = '';
+
+let memory = '';
 
 // Constant
 const MAX_LENGTH = 10;
@@ -83,7 +90,7 @@ function updateDisplay(calc_error) {
     if (operation) display_string += operation_symbols[operation];
 
     entered_field.innerText = entered;
-    stored_field.innerText = display_string;
+    stored_field.innerText = memory ? memory : display_string;
 }
 
 // Math Operations
