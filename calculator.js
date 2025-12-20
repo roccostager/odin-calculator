@@ -5,7 +5,7 @@ const entered_field = document.getElementById('entered-field');
 // Button pressing behaviour
 const buttons_container = document.querySelector('.buttons-container');
 buttons_container.addEventListener('click', (e) => {
-    const func_to_call = {number}[e.target.name];
+    const func_to_call = {number, controller}[e.target.name];
     if (func_to_call) func_to_call(e.target.value);
 })
 
@@ -13,8 +13,18 @@ buttons_container.addEventListener('click', (e) => {
 const number = function(value) {
     if (entered.str.length < MAX_LENGTH) {
         entered.str += value;
-        entered_field.innerText = entered.str;
+        updateDisplay();
     }
+}
+
+const controller = function(value) {
+    if (value == 'ac') {
+        stored = { str: '', val: null };
+        entered = { str: '', val: null };
+        operation = '';
+    }
+
+    updateDisplay();
 }
 
 // Variables for values and operators
@@ -29,6 +39,10 @@ const MAX_LENGTH = 10;
 function operate() {
     if (!operation) return;
     return {add, subtract, multiply, divide}[operation]();
+}
+
+function updateDisplay() {
+    entered_field.innerText = entered.str;
 }
 
 // Math Operations
