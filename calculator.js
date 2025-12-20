@@ -81,12 +81,13 @@ const operation_symbols = {
     'subtract': '-',
     'multiply': '*',
     'divide': '/',
+    'power': '^',
 };
 
 // Operate function
 function operate(num1, num2) {
     if (!operation) return;
-    return {add, subtract, multiply, divide}[operation](num1, num2);
+    return {add, subtract, multiply, divide, power}[operation](num1, num2);
 }
 
 function updateDisplay(calc_error) {
@@ -114,4 +115,8 @@ const multiply = function(num1, num2) {
 
 const divide = function (num1, num2) {
     return num1 / num2;
+}
+
+const power = function (num1, num2) {
+    return num1 ** num2;
 }
