@@ -4,23 +4,29 @@ let stored = null;
 let entered = null;
 let operation = null;
 
+// Operate function
+function operate() {
+    if (!operation) return;
+    return {add, subtract, multiply, divide}[operation]();
+}
+
 // Math Operations
-function add() {
+const add = function() {
     if (!(stored && entered)) return;
     return stored + entered;
 }
 
-function subtract() {
+const subtract = function() {
     if (!(stored && entered)) return;
     return stored - entered;
 }
 
-function multiply() {
+const multiply = function() {
     if (!(stored && entered)) return;
     return stored * entered;
 }
 
-function divide () {
+const divide = function () {
     if (!(stored && entered)) return;
     return stored / entered;
 }
