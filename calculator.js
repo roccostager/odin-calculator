@@ -12,6 +12,7 @@ buttons_container.addEventListener('click', (e) => {
 // Functions for buttons
 const number = function(value) {
     if (entered.length < MAX_LENGTH) {
+        if ((operation === '' && entered === '')) stored = null, memory = '';
         entered += value;
         updateDisplay();
     }
@@ -31,6 +32,7 @@ const operator = function(value) {
     if (operation) {
         evaluate();
         operation = value;
+        updateDisplay();
     } else {
         operation = value;
 
@@ -50,17 +52,15 @@ const operator = function(value) {
     }
 }
 
-const evaluate = function() {
+const evaluate = function(remember) {
     const entered_val = parseFloat(entered);
     if (!(stored && entered_val && operation)) return;
     
-    memory = `${stored}${operation_symbols[operation]}${entered_val}=`;
+    memory = remember ? `${stored}${operation_symbols[operation]}${entered_val}=` : '';
 
     stored = operate(stored, entered_val);
     entered = '';
     operation = '';
-
-    memory += stored;
 
     updateDisplay();
 }
@@ -93,7 +93,7 @@ function updateDisplay(calc_error) {
     let display_string = stored ? `${stored}` : '';
     if (operation) display_string += operation_symbols[operation];
 
-    entered_field.innerText = entered;
+    entered_field.innerText = memory ? stored : entered;
     stored_field.innerText = memory ? memory : display_string;
 }
 
