@@ -87,21 +87,17 @@ function updateDisplay(calc_error) {
 
 // Math Operations
 const add = function(num1, num2) {
-    if (!(num1 && num2)) return;
     return num1 + num2;
 }
 
 const subtract = function(num1, num2) {
-    if (!(num1 && num2)) return;
     return num1 - num2;
 }
 
 const multiply = function(num1, num2) {
-    if (!(num1 && num2)) return;
     return num1 * num2;
 }
 
 const divide = function (num1, num2) {
-    if (!(num1 && num2)) return;
     return num1 / num2;
 }
