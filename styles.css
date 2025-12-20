@@ -80,8 +80,8 @@ p {
     padding: 25px 15px 35px 20px;
     border-radius: 8px;
 
-    background-image: linear-gradient(to top, #2e323b);
-    box-shadow: 0 0 15px 0 #4e4e4e inset;
+    background-image: linear-gradient(to top, #53615f);
+    box-shadow: 0 0 15px 0 #c4c4c4 inset;
 
     display: flex;
     flex-direction: column;

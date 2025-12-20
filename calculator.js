@@ -5,6 +5,9 @@ const entered_field = document.getElementById('entered-field');
 // Button pressing behaviour
 const buttons_container = document.querySelector('.buttons-container');
 buttons_container.addEventListener('click', (e) => {
+    const sfx = new Audio(`audio/clack${Math.floor(3 * Math.random())}.mp3`);
+    sfx.play();
+
     const func_to_call = {number, controller, operator, evaluate}[e.target.name];
     if (func_to_call) func_to_call(e.target.value);
 })
@@ -39,7 +42,6 @@ const operator = function(value) {
         operation = value;
 
         const entered_val = parseFloat(entered);
-        console.log(entered_val);
         if (entered_val) {
             stored = entered_val;
             entered = '';
@@ -55,11 +57,13 @@ const operator = function(value) {
 }
 
 const evaluate = function(remember) {
+    const sfx = new Audio('audio/enter.mp3');
+    sfx.play()
+
     const entered_val = parseFloat(entered);
-    console.log(entered_val);
     if (!(stored && (entered_val || entered_val === 0) && operation)) return;
     
-    memory = remember ? `${stored}${operation_symbols[operation]}${entered_val}=` : '';
+    memory = remember ? `${roundToDecimalPlaces(stored, ROUNDING_DECIMALS)}${operation_symbols[operation]}${roundToDecimalPlaces(entered_val, ROUNDING_DECIMALS)}=` : '';
 
     stored = operate(stored, entered_val);
     entered = '';
@@ -77,6 +81,7 @@ let memory = '';
 
 // Constant
 const MAX_LENGTH = 10;
+const ROUNDING_DECIMALS = 2;
 const operation_symbols = {
     'add': '+',
     'subtract': '-',
@@ -92,13 +97,23 @@ function operate(num1, num2) {
 }
 
 function updateDisplay(calc_error) {
-    entered_field.innerText = calc_error ? 'ERROR!' : entered;
+    if (calc_error) {
+        entered_field.innerText = 'ERROR!';
+        const sfx = new Audio('audio/fail.mp3');
+        sfx.play();
+    } else {
+        entered_field.innerText = entered;
+    }
     
-    let display_string = stored ? `${stored}` : '';
+    let display_string = stored ? `${roundToDecimalPlaces(stored, ROUNDING_DECIMALS)}` : '';
     if (operation) display_string += operation_symbols[operation];
 
-    entered_field.innerText = memory ? stored : entered;
+    entered_field.innerText = roundToDecimalPlaces(memory ? stored : entered, ROUNDING_DECIMALS);
     stored_field.innerText = memory ? memory : display_string;
+}
+
+function roundToDecimalPlaces(number, decimals) {
+    return number === '' ? '' : Math.round(number * 10**decimals)/10**decimals;
 }
 
 // Math Operations
