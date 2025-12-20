@@ -5,7 +5,7 @@ const entered_field = document.getElementById('entered-field');
 // Button pressing behaviour
 const buttons_container = document.querySelector('.buttons-container');
 buttons_container.addEventListener('click', (e) => {
-    const func_to_call = {number, controller, operator}[e.target.name];
+    const func_to_call = {number, controller, operator, evaluate}[e.target.name];
     if (func_to_call) func_to_call(e.target.value);
 })
 
@@ -40,6 +40,19 @@ const operator = function(value) {
     }
 }
 
+const evaluate = function() {
+    const entered_val = parseFloat(entered);
+    console.log('function called', stored, entered_val, operation);
+    if (!(stored && entered_val && operation)) return;
+    
+
+    stored = operate(stored, entered_val);
+    entered = '';
+    operation = '';
+
+    updateDisplay();
+}
+
 // Variables for values and operators
 let stored = null;
 let entered = '';
@@ -55,9 +68,9 @@ const operation_symbols = {
 };
 
 // Operate function
-function operate() {
+function operate(num1, num2) {
     if (!operation) return;
-    return {add, subtract, multiply, divide}[operation]();
+    return {add, subtract, multiply, divide}[operation](num1, num2);
 }
 
 function updateDisplay(calc_error) {
@@ -73,22 +86,22 @@ function updateDisplay(calc_error) {
 }
 
 // Math Operations
-const add = function() {
-    if (!(stored && entered)) return;
-    return stored + entered;
+const add = function(num1, num2) {
+    if (!(num1 && num2)) return;
+    return num1 + num2;
 }
 
-const subtract = function() {
-    if (!(stored && entered)) return;
-    return stored - entered;
+const subtract = function(num1, num2) {
+    if (!(num1 && num2)) return;
+    return num1 - num2;
 }
 
-const multiply = function() {
-    if (!(stored && entered)) return;
-    return stored * entered;
+const multiply = function(num1, num2) {
+    if (!(num1 && num2)) return;
+    return num1 * num2;
 }
 
-const divide = function () {
-    if (!(stored && entered)) return;
-    return stored / entered;
+const divide = function (num1, num2) {
+    if (!(num1 && num2)) return;
+    return num1 / num2;
 }
